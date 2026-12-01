@@ -1,19 +1,20 @@
-import { useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
-  Truck,
-  ClipboardList,
   Building2,
-  MessageCircle,
   ChevronRight,
+  ClipboardList,
+  MessageCircle,
+  Truck,
 } from 'lucide-react';
+import { useMemo } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   CATALOGO,
   CATEGORIAS,
   MARCAS,
   getTotalSkusCount,
 } from '../../assets/catalogo';
+import ferreteriaBg from '../../assets/catalogo/ferreteria.jpg';
 import ProductCard from '../../components/shop/ProductCard';
 import SITE_CONFIG from '../../config/siteConfig';
 
@@ -41,17 +42,33 @@ const HomePage = () => {
         {/* 1. HORIZONTAL INDUSTRIAL COMMERCIAL BANNER */}
         <section className="bg-white border border-slate-300 rounded-[3px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           {/* Left Commercial Copy Panel */}
-          <div className="lg:col-span-7 bg-petrol text-white p-6 sm:p-8 flex flex-col justify-between relative border-b-4 lg:border-b-0 lg:border-r-4 border-terracotta">
-            <div>
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-widest text-terracotta-light mb-2">
+          <div className="lg:col-span-7 bg-petrol text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden border-b-4 lg:border-b-0 lg:border-r-4 border-terracotta">
+            {/* Background Hardware Photo + Dark Gradient Scrim for Text Contrast */}
+            <img
+              src={ferreteriaBg}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-[#0B1626]/90 via-[#13243B]/75 to-[#13243B]/55 pointer-events-none"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none"
+            />
+
+            <div className="relative z-10">
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-widest text-terracotta-light mb-2 [text-shadow:0_1px_4px_rgba(0,0,0,0.75)]">
                 <span>DISTRIBUCIÓN MAYORISTA · TUCUMÁN Y NOA</span>
               </div>
 
-              <h1 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[44px] leading-[1.05] uppercase tracking-wide text-white mb-3">
+              <h1 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[44px] leading-[1.05] uppercase tracking-wide text-white mb-3 [text-shadow:0_2px_10px_rgba(0,0,0,0.7)]">
                 Línea Completa de Polipropileno Roscado
               </h1>
 
-              <p className="text-sm text-slate-200 max-w-xl leading-relaxed mb-5">
+              <p className="text-sm text-slate-100 max-w-xl leading-relaxed mb-5 [text-shadow:0_1px_6px_rgba(0,0,0,0.75)]">
                 {CATALOGO.length} familias y {totalSkus} códigos SKU de accesorios GP y caños bicapa/tricapa Baires. Elegí la medida, armá tu lista de pedido y cotizá directo por WhatsApp.
               </p>
 
@@ -59,14 +76,14 @@ const HomePage = () => {
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   to="/catalogo"
-                  className="btn-terracotta font-heading text-base uppercase tracking-wider px-5 py-2.5"
+                  className="btn-terracotta font-heading text-base uppercase tracking-wider px-5 py-2.5 shadow-sm"
                 >
                   Ver Catálogo Completo
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to="/quiero-ser-cliente"
-                  className="inline-flex items-center justify-center gap-2 border border-white/60 hover:bg-white/10 text-white font-heading font-bold text-base uppercase tracking-wider px-5 py-2.5 rounded-[3px] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 bg-petrol-dark/50 border border-white/75 hover:bg-white/15 text-white font-heading font-bold text-base uppercase tracking-wider px-5 py-2.5 rounded-[3px] transition-colors backdrop-blur-[1px]"
                 >
                   Solicitar Cuenta Mayorista
                 </Link>
@@ -74,14 +91,14 @@ const HomePage = () => {
             </div>
 
             {/* Direct SKU Search Shortcuts */}
-            <div className="mt-6 pt-4 border-t border-white/15 flex items-center flex-wrap gap-2 text-xs">
-              <span className="text-slate-300 font-medium">Búsqueda rápida por SKU:</span>
+            <div className="relative z-10 mt-6 pt-4 border-t border-white/20 flex items-center flex-wrap gap-2 text-xs">
+              <span className="text-slate-200 font-medium">Búsqueda rápida por SKU:</span>
               {QUICK_SKU_CHIPS.map((sku) => (
                 <button
                   key={sku}
                   type="button"
                   onClick={() => navigate(`/catalogo?q=${encodeURIComponent(sku)}`)}
-                  className="font-mono text-xs font-semibold bg-petrol-dark hover:bg-terracotta text-white border border-white/20 px-2 py-0.5 rounded-[2px] transition-colors"
+                  className="font-mono text-xs font-semibold bg-petrol-dark/85 hover:bg-terracotta text-white border border-white/30 px-2 py-0.5 rounded-[2px] transition-colors"
                 >
                   {sku}
                 </button>
