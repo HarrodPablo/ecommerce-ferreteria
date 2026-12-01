@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#1E3A5F" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+      img-src * data: blob:;
+      script-src 'self' 'unsafe-inline' 'unsafe-eval';
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src 'self' https://fonts.gstatic.com data:;
+      connect-src 'self' https://fonts.googleapis.com http://localhost:* ws://localhost:* data:;
+      media-src 'self' blob:;
+      worker-src 'self' blob:;"
+    />
+
+    <meta
+      name="description"
+      content="Sanitarios & Ferretería — Catálogo Digital Mayorista. Accesorios y caños de polipropileno GP y Baires con buscador por código SKU. Envíos en Tucumán y NOA."
+    />
+    <meta property="og:title" content="Sanitarios & Ferretería — Catálogo Digital" />
+    <meta
+      property="og:description"
+      content="Catálogo mayorista de accesorios y caños de polipropileno. Atención a ferreterías, corralones y plomeros en Tucumán y el NOA."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+
+    <title>Sanitarios &amp; Ferretería — Catálogo Digital</title>
+
+    <!-- Google Fonts: Barlow Condensed (títulos ferreteros), Roboto (ecommerce), Roboto Mono (SKUs) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F3F4F6] text-slate-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

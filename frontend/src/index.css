@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#F3F4F6] text-slate-900 font-sans antialiased selection:bg-petrol/15 selection:text-petrol;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-wide text-slate-900;
+  }
+}
+
+@layer components {
+  .btn-petrol {
+    @apply inline-flex items-center justify-center gap-2 bg-petrol text-white font-semibold rounded-[3px] px-4 py-2.5 hover:bg-petrol-hover transition-colors focus:outline-none focus:ring-2 focus:ring-petrol/30;
+  }
+
+  .btn-terracotta {
+    @apply inline-flex items-center justify-center gap-2 bg-terracotta text-white font-semibold rounded-[3px] px-4 py-2.5 hover:bg-terracotta-hover transition-colors focus:outline-none focus:ring-2 focus:ring-terracotta/30;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 bg-whatsapp text-white font-semibold rounded-[3px] px-4 py-2.5 hover:bg-whatsapp-hover transition-colors focus:outline-none focus:ring-2 focus:ring-whatsapp/30;
+  }
+
+  .hw-panel {
+    @apply bg-white border border-slate-300/90 rounded-[3px];
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
+}
+
+/* ── WhatsApp Float Button ── */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 45;
+  width: 52px;
+  height: 52px;
+  background: #16A34A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.24);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.whatsapp-float:hover {
+  background: #15803D;
+  transform: scale(1.06);
+}
+
+.whatsapp-float svg {
+  width: 26px;
+  height: 26px;
+  fill: white;
+  position: relative;
+  z-index: 2;
+}
+
+.whatsapp-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(22, 163, 74, 0.28);
+  animation: wpp-pulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes wpp-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+/* En mobile lo ubicamos sobre la barra fija inferior (60px) */
+@media (max-width: 767px) {
+  .whatsapp-float {
+    width: 46px;
+    height: 46px;
+    bottom: 74px;
+    right: 14px;
+  }
+  .whatsapp-float svg {
+    width: 22px;
+    height: 22px;
+  }
+}
